@@ -159,5 +159,69 @@ style="position:fixed;bottom:20px;right:15px;background:#25D366;color:white;padd
    Order on WhatsApp
 </a>
 </a>
+  <!-- Nivi Store WhatsApp Cart -->
+<div id="myCart" style="position:fixed;bottom:75px;right:15px;background:#111;color:white;padding:15px;border-radius:12px;z-index:9999;width:260px;">
+  <h3>My Shopping Cart</h3>
+  <div id="myCartItems">Your cart is empty</div>
+  <h3>Total: AED <span id="myCartTotal">0</span></h3>
+  <button onclick="sendCartWhatsApp()" style="background:#25D366;color:white;padding:12px;border:0;border-radius:8px;width:100%;">
+    Checkout on WhatsApp
+  </button>
+</div>
+
+<script>
+let myProducts = [
+  {name:"Smartphone",price:899},
+  {name:"T-Shirt",price:59},
+  {name:"Sports Shoes",price:149},
+  {name:"Watch",price:199},
+  {name:"Beauty Products",price:79},
+  {name:"Fashion Bag",price:129}
+];
+
+let myCart = [];
+
+function addToMyCart(index) {
+  myCart.push(myProducts[index]);
+  showMyCart();
+}
+
+function showMyCart() {
+  let total = 0;
+  let html = "";
+
+  myCart.forEach((item,index) => {
+    total += item.price;
+    html += `<p>${item.name} - AED ${item.price}
+    <button onclick="removeMyCart(${index})">Remove</button></p>`;
+  });
+
+  document.getElementById("myCartItems").innerHTML = html || "Your cart is empty";
+  document.getElementById("myCartTotal").innerText = total;
+}
+
+function removeMyCart(index) {
+  myCart.splice(index,1);
+  showMyCart();
+}
+
+function sendCartWhatsApp() {
+  if(myCart.length === 0) {
+    alert("Your cart is empty");
+    return;
+  }
+
+  let message = "Hello Nivi Store, I want to order:\n";
+  let total = 0;
+
+  myCart.forEach(item => {
+    message += item.name + " - AED " + item.price + "\n";
+    total += item.price;
+  });
+
+  message += "Total: AED " + total;
+  window.open("https://wa.me/971561859501?text=" + encodeURIComponent(message), "_blank");
+}
+</script>
 </body>
 </html>
