@@ -69,21 +69,17 @@ function closeCart(){document.getElementById('cartDialog').close()}
 }
 .products-section h2 {
   text-align: center;
-  color: #222;
 }
 .product-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 15px;
-  max-width: 1000px;
-  margin: auto;
 }
 .product-card {
   background: white;
   border-radius: 12px;
   padding: 10px;
   text-align: center;
-  box-shadow: 0 2px 8px #ddd;
 }
 .product-card img {
   width: 100%;
@@ -91,76 +87,67 @@ function closeCart(){document.getElementById('cartDialog').close()}
   object-fit: cover;
   border-radius: 8px;
 }
-.product-card h3 {
-  font-size: 16px;
-}
 .product-card p {
-  color: #16834a;
+  color: green;
   font-weight: bold;
 }
 .product-card a {
   display: block;
-  background: #222;
+  background: black;
   color: white;
   padding: 10px;
-  border-radius: 7px;
   text-decoration: none;
-}
-@media(max-width:350px) {
-  .product-grid {
-    grid-template-columns: 1fr;
-  }
+  border-radius: 7px;
 }
 </style>
 
 <section class="products-section">
-  <h2>Shop All Products</h2>
+<h2>Shop All Products</h2>
+<div class="product-grid">
 
-  <div class="product-grid">
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500">
+<h3>Smartphone</h3>
+<p>AED 899</p>
+<a href="https://wa.me/971561859501?text=I%20want%20Smartphone">Order Now</a>
+</div>
 
-    <div class="product-card">
-      <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500">
-      <h3>Smartphone</h3>
-      <p>AED 899</p>
-      <a href="https://wa.me/971561859501?text=I%20want%20to%20order%20Smartphone">Order Now</a>
-    </div>
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500">
+<h3>T-Shirt</h3>
+<p>AED 59</p>
+<a href="https://wa.me/971561859501?text=I%20want%20T-Shirt">Order Now</a>
+</div>
 
-    <div class="product-card">
-      <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500">
-      <h3>Fashion T-Shirt</h3>
-      <p>AED 59</p>
-      <a href="https://wa.me/971561859501?text=I%20want%20to%20order%20T-Shirt">Order Now</a>
-    </div>
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500">
+<h3>Sports Shoes</h3>
+<p>AED 149</p>
+<a href="https://wa.me/971561859501?text=I%20want%20Shoes">Order Now</a>
+</div>
 
-    <div class="product-card">
-      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500">
-      <h3>Sports Shoes</h3>
-      <p>AED 149</p>
-      <a href="https://wa.me/971561859501?text=I%20want%20to%20order%20Shoes">Order Now</a>
-    </div>
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500">
+<h3>Watch</h3>
+<p>AED 199</p>
+<a href="https://wa.me/971561859501?text=I%20want%20Watch">Order Now</a>
+</div>
 
-    <div class="product-card">
-      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500">
-      <h3>Wrist Watch</h3>
-      <p>AED 199</p>
-      <a href="https://wa.me/971561859501?text=I%20want%20to%20order%20Watch">Order Now</a>
-    </div>
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500">
+<h3>Beauty Products</h3>
+<p>AED 79</p>
+<a href="https://wa.me/971561859501?text=I%20want%20Beauty%20Products">Order Now</a>
+</div>
 
-    <div class="product-card">
-      <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500">
-      <h3>Beauty Products</h3>
-      <p>AED 79</p>
-      <a href="https://wa.me/971561859501?text=I%20want%20to%20order%20Beauty%20Products">Order Now</a>
-    </div>
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500">
+<h3>Fashion Bag</h3>
+<p>AED 129</p>
+<a href="https://wa.me/971561859501?text=I%20want%20Bag">Order Now</a>
+</div>
 
-    <div class="product-card">
-      <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500">
-      <h3>Fashion Bag</h3>
-      <p>AED 129</p>
-      <a href="https://wa.me/971561859501?text=I%20want%20to%20order%20Fashion%20Bag">Order Now</a>
-    </div>
-
-  </div>
+</div>
 </section>
 <!-- End Nivi Store Products -->
   <!-- WhatsApp Order Button -->
