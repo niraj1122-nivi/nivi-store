@@ -61,11 +61,14 @@ function add(i){cart.push(products[i]);document.getElementById('count').textCont
 function openCart(){document.getElementById('cartItems').innerHTML=cart.length?cart.map(p=>`<div class="cart-row"><span>${p.name}</span><b>AED ${p.price.toFixed(2)}</b></div>`).join(''):'Your cart is empty.';document.getElementById('total').textContent='AED '+cart.reduce((s,p)=>s+p.price,0).toFixed(2);document.getElementById('cartDialog').showModal()}
 function closeCart(){document.getElementById('cartDialog').close()}
 </script>
-<!-- WhatsApp Order Button -->
-<a href="https://wa.me/971561859501"
-target="_blank"
+  <!-- WhatsApp Order Button -->
+<a 
+href="https://wa.me/971561859501?text=Hello%20Nivi%20Store%2C%20I%20want%20to%20place%20an%20order."
+   target="_blank"
+   rel="noopener noreferrer"
 style="position:fixed;bottom:20px;right:15px;background:#25D366;color:white;padding:14px 20px;border-radius:30px;text-decoration:none;font-weight:bold;z-index:9999;">
-Order on WhatsApp
+   Order on WhatsApp
+</a>
 </a>
 </body>
 </html>
