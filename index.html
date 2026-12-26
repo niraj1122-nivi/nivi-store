@@ -12,11 +12,10 @@ body{margin:0;font-family:Arial,sans-serif;background:#f7f7fb;color:#222}
 header{background:#17152a;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
 .logo{font-size:25px;font-weight:bold}
 .logo span{color:#a9a0ff}
-button{border:0;padding:11px 15px;border-radius:8px;background:#5b4bdb;color:white;font-weight:bold;cursor:pointer}
-.cart-button{background:#fff;color:#5b4bdb}
-.hero{text-align:center;padding:45px 15px;background:#eae7ff}
-.hero h1{font-size:36px;margin:10px}
-.hero p{color:#555}
+button{border:0;padding:12px 15px;border-radius:8px;background:#5b4bdb;color:white;font-weight:bold;cursor:pointer}
+.cart-button{background:white;color:#5b4bdb}
+.hero{text-align:center;padding:40px 15px;background:#eae7ff}
+.hero h1{font-size:34px}
 h2{text-align:center;margin:30px 0 20px}
 .products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:15px;max-width:1100px;margin:auto}
 .product{background:white;padding:12px;border-radius:12px;text-align:center;box-shadow:0 2px 10px #0001}
@@ -24,12 +23,19 @@ h2{text-align:center;margin:30px 0 20px}
 .product h3{margin:12px 0 5px}
 .price{font-size:19px;font-weight:bold;color:#16813b;margin:10px}
 .product button{width:100%}
-#cartBox{background:white;padding:18px;margin:20px auto;max-width:650px;border-radius:12px;box-shadow:0 2px 10px #0001}
+#cartBox,#checkoutBox{background:white;padding:18px;margin:20px auto;max-width:650px;border-radius:12px;box-shadow:0 2px 10px #0001}
 .cart-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #ddd}
-.qty button{padding:6px 10px;margin:2px}
+.qty button{padding:7px 10px;margin:2px}
 .remove{background:#d93636}
 .total{font-size:22px;font-weight:bold;text-align:right;margin:20px 0}
-.checkout{width:100%;background:#25D366;color:white;font-size:17px}
+.field{margin:15px 0}
+.field label{display:block;font-weight:bold;margin-bottom:7px}
+.field input,.field textarea,.field select{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+.field textarea{height:90px;resize:vertical}
+.checkout{width:100%;background:#25a45a;font-size:17px}
+.whatsapp{width:100%;background:#25D366;margin-top:10px;font-size:16px}
+.note{background:#fff5d8;padding:12px;border-radius:8px;font-size:14px}
+#confirmation{display:none;background:#e5f8eb;padding:15px;border-radius:8px;margin-top:15px}
 footer{text-align:center;background:#17152a;color:white;padding:25px;margin-top:35px}
 @media(max-width:700px){.products{grid-template-columns:repeat(2,1fr)}.product img{height:130px}}
 @media(max-width:400px){.products{grid-template-columns:1fr}}
@@ -104,7 +110,48 @@ Cart (<span id="count">0</span>)
 <section id="cartBox">
 <div id="cartItems">Your cart is empty.</div>
 <div class="total">Total: AED <span id="total">0.00</span></div>
-<button class="checkout" onclick="checkoutWhatsApp()">Checkout on WhatsApp</button>
+<button class="checkout" onclick="goToCheckout()">Continue to Checkout</button>
+<button class="whatsapp" onclick="checkoutWhatsApp()">Quick Order on WhatsApp</button>
+</section>
+
+<h2>Customer Checkout</h2>
+
+<section id="checkoutBox">
+
+<form id="orderForm">
+
+<div class="field">
+<label for="customerName">Customer Name *</label>
+<input id="customerName" type="text" required placeholder="Enter your full name">
+</div>
+
+<div class="field">
+<label for="customerPhone">Mobile Number *</label>
+<input id="customerPhone" type="tel" required placeholder="Enter your mobile number">
+</div>
+
+<div class="field">
+<label for="customerAddress">Full Delivery Address *</label>
+<textarea id="customerAddress" required placeholder="Building, street, area, city and any delivery instructions"></textarea>
+</div>
+
+<div class="field">
+<label for="payment">Payment Method *</label>
+<select id="payment" required>
+<option value="Cash on Delivery">Cash on Delivery</option>
+<option value="Online Card Payment (Not available yet)" disabled>Online Card Payment (Coming Soon)</option>
+</select>
+</div>
+
+<p class="note">
+Cash on Delivery orders will be sent to Nivi Store on WhatsApp for confirmation. Online card payments are not activated yet.
+</p>
+
+<button type="submit" class="checkout">Place COD Order</button>
+
+<div id="confirmation"></div>
+
+</form>
 </section>
 
 <footer>
@@ -114,6 +161,7 @@ Cart (<span id="count">0</span>)
 </footer>
 
 <script>
+
 const products = [
 {name:"Smartphone",price:899},
 {name:"T-Shirt",price:59},
@@ -143,7 +191,6 @@ updateCart();
 
 function changeQty(index,change){
 cart[index].qty += change;
-
 if(cart[index].qty <= 0){
 cart.splice(index,1);
 }
@@ -183,19 +230,26 @@ AED ${item.price} x ${item.qty}
 document.getElementById("cartItems").innerHTML =
 html || "Your cart is empty.";
 
-document.getElementById("total").innerText =
-total.toFixed(2);
-
+document.getElementById("total").innerText = total.toFixed(2);
 document.getElementById("count").innerText = count;
 }
 
-function checkoutWhatsApp(){
+function goToCheckout(){
 if(cart.length === 0){
-alert("Your cart is empty!");
+alert("Please add a product to your cart first.");
 return;
 }
+document.getElementById("checkoutBox").scrollIntoView({behavior:"smooth"});
+}
 
-let message = "Hello Nivi Store! I want to place an order:\n\n";
+function makeOrderMessage(name,phone,address,payment){
+let message = "Hello Nivi Store! I want to place an order.\n\n";
+message += "Customer: " + name + "\n";
+message += "Mobile: " + phone + "\n";
+message += "Delivery Address: " + address + "\n";
+message += "Payment: " + payment + "\n\n";
+message += "ORDER DETAILS:\n";
+
 let total = 0;
 
 cart.forEach(item=>{
@@ -208,13 +262,68 @@ total += subtotal;
 message += "\nTotal: AED " + total.toFixed(2);
 message += "\nPlease confirm my order.";
 
+return message;
+}
+
+function checkoutWhatsApp(){
+if(cart.length === 0){
+alert("Your cart is empty!");
+return;
+}
+
+let message = makeOrderMessage(
+"Not provided",
+"Not provided",
+"Not provided",
+"To be confirmed"
+);
+
 let url = "https://wa.me/971561859501?text=" +
 encodeURIComponent(message);
 
 window.open(url,"_blank");
 }
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+if(cart.length === 0){
+alert("Your cart is empty. Please add products first.");
+return;
+}
+
+let name = document.getElementById("customerName").value.trim();
+let phone = document.getElementById("customerPhone").value.trim();
+let address = document.getElementById("customerAddress").value.trim();
+let payment = document.getElementById("payment").value;
+
+if(!name || !phone || !address){
+alert("Please complete all customer details.");
+return;
+}
+
+if(payment !== "Cash on Delivery"){
+alert("This payment option is not available yet.");
+return;
+}
+
+let message = makeOrderMessage(name,phone,address,payment);
+
+let url = "https://wa.me/971561859501?text=" +
+encodeURIComponent(message);
+
+document.getElementById("confirmation").style.display = "block";
+document.getElementById("confirmation").innerHTML =
+"<b>Your order details are ready!</b><br>Please send the WhatsApp message to submit your COD order.";
+
+window.open(url,"_blank");
+});
+
 </script>
 
 </body>
 </html>
+
+
+
 
