@@ -11,8 +11,9 @@ header{background:white;padding:15px;position:sticky;top:0;z-index:5;box-shadow:
 .brand{font-size:27px;font-weight:bold;color:#5420b8}
 nav{display:flex;gap:18px;overflow:auto;padding:14px;background:#35136d}
 nav a{color:white;text-decoration:none;white-space:nowrap}
-input,textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:7px;margin:6px 0;font-size:15px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:7px;margin:6px 0;font-size:15px}
 button{background:#6424c5;color:white;border:0;border-radius:7px;padding:12px;font-weight:bold;margin:4px;cursor:pointer}
+button:disabled{opacity:.6}
 .search{display:flex;gap:8px}
 .hero{padding:35px 20px;background:linear-gradient(120deg,#e8d8ff,#a77af2)}
 .hero h1{font-size:32px;color:#35136d}
@@ -20,206 +21,431 @@ section{padding:18px}
 .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .product,.panel{background:white;padding:13px;border-radius:10px;box-shadow:0 2px 6px #ddd}
 .emoji{text-align:center;font-size:55px;background:#f0eaff;padding:15px;border-radius:8px}
+.product img{width:100%;height:145px;object-fit:contain;background:#f7f4ff;border-radius:8px}
 .price{font-size:19px;font-weight:bold;color:#5420b8}
 .product button{width:100%}
 .hidden{display:none}
-.line{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid #eee}
+.line{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid #eee;align-items:center}
 .status{background:#eee;padding:12px;border-radius:8px}
 footer{background:#35136d;color:white;text-align:center;padding:25px}
+.country{max-width:180px}
+#message{padding:8px}
+@media(max-width:420px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.product{padding:9px}.product img{height:115px}}
 </style>
 </head>
 <body>
+
 <header>
-<div class="brand">🛍️ Nivi Store</div>
-<p>Shop Smart. Live Better.</p>
-<div class="search">
-<input id="search" placeholder="Search products..." oninput="renderProducts()">
-<button onclick="show('cart')">🛒 Cart <span id="count">0</span></button>
-</div>
+  <div class="brand">🛍️ Nivi Store</div>
+  <p>Shop Smart. Live Better.</p>
+  <label for="country">Deliver to:</label>
+  <select id="country" class="country" onchange="changeCountry()">
+    <option value="UAE">🇦🇪 UAE</option>
+    <option value="India">🇮🇳 India</option>
+  </select>
+  <div class="search">
+    <input id="search" placeholder="Search products..." oninput="renderProducts()">
+    <button onclick="show('cart')">🛒 Cart <span id="count">0</span></button>
+  </div>
 </header>
+
 <nav>
-<a href="#" onclick="show('home')">Home</a>
-<a href="#" onclick="show('home')">Products</a>
-<a href="#" onclick="show('cart')">My Cart</a>
-<a href="#" onclick="show('checkout')">Checkout</a>
-<a href="#" onclick="show('tracking')">Track Order</a>
+<a href="#" onclick="show('home');return false">Home</a>
+<a href="#" onclick="show('home');return false">Products</a>
+<a href="#" onclick="show('cart');return false">My Cart</a>
+<a href="#" onclick="show('checkout');return false">Checkout</a>
+<a href="#" onclick="show('tracking');return false">Track Order</a>
 </nav>
+
 <div id="home">
-<div class="hero">
-<h1>Big Savings. Big Happiness!</h1>
-<p>Discover your favourite products at great prices.</p>
-<button onclick="document.getElementById('products').scrollIntoView()">Shop Now</button>
+  <div class="hero">
+    <h1>Big Savings. Big Happiness!</h1>
+    <p>Discover your favourite products at great prices.</p>
+    <button onclick="document.getElementById('products').scrollIntoView()">Shop Now</button>
+  </div>
+  <section>
+    <h2>Shop Our Products</h2>
+    <p id="productMessage">Loading products...</p>
+    <div id="products" class="products"></div>
+  </section>
 </div>
-<section>
-<h2>Shop Our Products</h2>
-<div id="products" class="products"></div>
-</section>
-</div>
+
 <section id="cart" class="hidden">
-<h2>🛒 My Shopping Cart</h2>
-<div class="panel" id="cartItems"></div>
-<button onclick="show('home')">Continue Shopping</button>
-<button onclick="show('checkout')">Proceed to Checkout</button>
+  <h2>🛒 My Shopping Cart</h2>
+  <div class="panel" id="cartItems"></div>
+  <button onclick="show('home')">Continue Shopping</button>
+  <button onclick="show('checkout')">Proceed to Checkout</button>
 </section>
+
 <section id="checkout" class="hidden">
-<h2>Checkout</h2>
-<div class="panel">
-<h3>Delivery Information</h3>
-<input id="name" placeholder="Full name">
-<input id="mobile" placeholder="Mobile number">
-<textarea id="address" placeholder="Complete delivery address"></textarea>
-<h3>Payment</h3>
-<p>Cash on Delivery</p>
-<p>Online card payments will be available after gateway setup.</p>
-<div id="summary"></div>
-<h2 id="total"></h2>
-<button id="place" onclick="placeOrder()">Place Your Order</button>
-</div>
+  <h2>Checkout</h2>
+  <div class="panel">
+    <h3>Delivery Information</h3>
+    <p id="deliveryCountry"></p>
+    <input id="name" placeholder="Full name">
+    <input id="mobile" placeholder="Mobile number">
+    <textarea id="address" placeholder="Complete delivery address"></textarea>
+    <h3>Payment</h3>
+    <p>Cash on Delivery</p>
+    <p>Online card payments will be available after payment gateway setup.</p>
+    <div id="summary"></div>
+    <h2 id="total"></h2>
+    <button id="place" onclick="placeOrder()">Place Your Order</button>
+    <p id="message"></p>
+  </div>
 </section>
+
 <section id="confirmation" class="hidden">
-<div class="panel">
-<h2 style="color:green">Order Placed Successfully!</h2>
-<p>Your order has been saved.</p>
-<h3 id="orderNumber"></h3>
-<p id="orderStatus"></p>
-<button onclick="show('tracking')">Track My Order</button>
-<button onclick="show('home')">Continue Shopping</button>
-</div>
+  <div class="panel">
+    <h2 style="color:green">Order Placed Successfully!</h2>
+    <p>Your order has been saved.</p>
+    <h3 id="orderNumber"></h3>
+    <p id="orderStatus"></p>
+    <button onclick="show('tracking')">Track My Order</button>
+    <button onclick="show('home')">Continue Shopping</button>
+  </div>
 </section>
+
 <section id="tracking" class="hidden">
-<h2>📦 Track Your Order</h2>
-<div class="panel">
-<input id="trackId" placeholder="Order ID">
-<input id="trackMobile" placeholder="Order mobile number">
-<button onclick="trackOrder()">Track Order</button>
-<div id="trackResult"></div>
-</div>
+  <h2>📦 Track Your Order</h2>
+  <div class="panel">
+    <input id="trackId" placeholder="Order ID">
+    <input id="trackMobile" placeholder="Order mobile number">
+    <button onclick="trackOrder()">Track Order</button>
+    <div id="trackResult"></div>
+  </div>
 </section>
+
 <footer>
-<h3>Nivi Store</h3>
-<p>Shop Smart. Live Better.</p>
-<p>WhatsApp: 971561859501</p>
+  <h3>Nivi Store</h3>
+  <p>Shop Smart. Live Better.</p>
+  <p>WhatsApp: 971561859501</p>
 </footer>
+
 <script>
 const API="https://script.google.com/macros/s/AKfycbxJj_MpDHAvNf8mj_vDjS9bS5s0-hOtzysOr8Ad5DoaVacb8uJuMjwjv8YR3yY3Db9u/exec";
-const products=[
-{id:1,name:"Smartphone",price:899,emoji:"📱"},
-{id:2,name:"T-Shirt",price:59,emoji:"👕"},
-{id:3,name:"Sports Shoes",price:149,emoji:"👟"},
-{id:4,name:"Watch",price:199,emoji:"⌚"},
-{id:5,name:"Beauty Products",price:79,emoji:"💄"},
-{id:6,name:"Fashion Bag",price:129,emoji:"👜"}
-];
+
+let products=[];
 let cart=[];
+let country="UAE";
+
+const emojis={
+  Smartphone:"📱",
+  "T-Shirt":"👕",
+  "Sports Shoes":"👟",
+  Watch:"⌚",
+  "Beauty Products":"💄",
+  "Fashion Bag":"👜"
+};
+
+function currency(){
+  return country==="India"?"INR":"AED";
+}
+
+function symbol(){
+  return country==="India"?"₹":"AED ";
+}
+
+function priceOf(p){
+  return country==="India"?Number(p.inrPrice):Number(p.aedPrice);
+}
+
+function money(amount){
+  return symbol()+Number(amount||0).toLocaleString(
+    country==="India"?"en-IN":"en-AE",
+    {minimumFractionDigits:2,maximumFractionDigits:2}
+  );
+}
+
+function esc(v){
+  return String(v??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
 function show(id){
-["home","cart","checkout","confirmation","tracking"].forEach(x=>document.getElementById(x).classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
-if(id==="cart")renderCart();
-if(id==="checkout")renderCheckout();
-window.scrollTo(0,0);
+  ["home","cart","checkout","confirmation","tracking"].forEach(x=>
+    document.getElementById(x).classList.add("hidden")
+  );
+  document.getElementById(id).classList.remove("hidden");
+  if(id==="cart")renderCart();
+  if(id==="checkout")renderCheckout();
+  window.scrollTo(0,0);
 }
-function renderProducts(){
-let q=document.getElementById("search").value.toLowerCase();
-document.getElementById("products").innerHTML=products.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`
-<div class="product">
-<div class="emoji">${p.emoji}</div>
-<h3>${p.name}</h3><div class="price">AED ${p.price}</div>
-<button onclick="add(${p.id})">Add to Cart</button>
-</div>`).join("");
-}
-function add(id){
-let p=cart.find(x=>x.id===id);
-if(p)p.qty++;else cart.push({...products.find(x=>x.id===id),qty:1});
-count();alert("Added to cart");
-}
-function count(){document.getElementById("count").innerText=cart.reduce((s,p)=>s+p.qty,0)}
-function total(){return cart.reduce((s,p)=>s+p.price*p.qty,0)}
-function renderCart(){
-let box=document.getElementById("cartItems");
-if(!cart.length){box.innerHTML="Your cart is empty";return}
-box.innerHTML=cart.map(p=>`<div class="line">
-<div>${p.emoji} ${p.name}<br>AED ${p.price}</div>
-<div><button onclick="qty(${p.id},-1)">−</button>${p.qty}
-<button onclick="qty(${p.id},1)">+</button>
-<button onclick="remove(${p.id})">Remove</button></div></div>`).join("")+"<h3>Total AED "+total()+"</h3>";
-}
-function qty(id,n){
-let p=cart.find(x=>x.id===id);if(!p)return;
-p.qty+=n;if(p.qty<=0)remove(id);else renderCart();count();
-}
-function remove(id){cart=cart.filter(x=>x.id!==id);renderCart();count()}
-function renderCheckout(){
-document.getElementById("summary").innerHTML=cart.map(p=>`<p>${p.name} × ${p.qty} = AED ${p.price*p.qty}</p>`).join("");
-document.getElementById("total").innerText="Total AED "+total();
-}
+
 function jsonp(params,callback){
-let cb="nivi"+Date.now()+Math.floor(Math.random()*10000);
-let script=document.createElement("script");
-let done=false;
-let timer=setTimeout(()=>{
-if(done)return;done=true;delete window[cb];script.remove();
-callback({success:false});
-},12000);
-window[cb]=data=>{
-if(done)return;done=true;clearTimeout(timer);delete window[cb];script.remove();callback(data);
-};
-script.onerror=()=>{
-if(done)return;done=true;clearTimeout(timer);delete window[cb];script.remove();callback({success:false});
-};
-script.src=API+"?"+new URLSearchParams({...params,callback:cb});
-document.body.appendChild(script);
+  const cb="nivi"+Date.now()+Math.floor(Math.random()*10000);
+  const script=document.createElement("script");
+  let done=false;
+
+  const timer=setTimeout(()=>{
+    if(done)return;
+    done=true;
+    delete window[cb];
+    script.remove();
+    callback({success:false});
+  },15000);
+
+  window[cb]=data=>{
+    if(done)return;
+    done=true;
+    clearTimeout(timer);
+    delete window[cb];
+    script.remove();
+    callback(data);
+  };
+
+  script.onerror=()=>{
+    if(done)return;
+    done=true;
+    clearTimeout(timer);
+    delete window[cb];
+    script.remove();
+    callback({success:false});
+  };
+
+  script.src=API+"?"+new URLSearchParams({...params,callback:cb});
+  document.body.appendChild(script);
 }
+
+function loadProducts(){
+  document.getElementById("productMessage").textContent="Loading products...";
+
+  jsonp({action:"products"},result=>{
+    if(!result.success){
+      document.getElementById("productMessage").textContent=
+        "Could not load products. Please refresh the page.";
+      return;
+    }
+    products=result.products||[];
+    document.getElementById("productMessage").textContent=
+      products.length?"":"No products available yet.";
+    renderProducts();
+  });
+}
+
+function renderProducts(){
+  const q=document.getElementById("search").value.toLowerCase();
+  const list=products.filter(p=>
+    p.name.toLowerCase().includes(q)||
+    String(p.description).toLowerCase().includes(q)
+  );
+
+  document.getElementById("products").innerHTML=list.map(p=>{
+    const image=p.image
+      ?<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.outerHTML='<div class=emoji>${esc(emojis[p.name]||"🛍️")}</div>'">
+      :<div class="emoji">${esc(emojis[p.name]||"🛍️")}</div>;
+
+    return `<div class="product">
+      ${image}
+      <h3>${esc(p.name)}</h3>
+      <p>${esc(p.description)}</p>
+      <div class="price">${money(priceOf(p))}</div>
+      <button onclick="add('${esc(p.id)}')">Add to Cart</button>
+    </div>`;
+  }).join("");
+}
+
+function changeCountry(){
+  country=document.getElementById("country").value;
+  renderProducts();
+  renderCart();
+  renderCheckout();
+}
+
+function add(id){
+  const p=products.find(x=>String(x.id)===String(id));
+  if(!p)return;
+
+  if(priceOf(p)<=0){
+    alert("Price not set for this country. Please contact the store.");
+    return;
+  }
+
+  let item=cart.find(x=>String(x.id)===String(id));
+  if(item)item.qty++;
+  else cart.push({...p,qty:1});
+
+  count();
+  alert("Added to cart");
+}
+
+function count(){
+  document.getElementById("count").innerText=
+    cart.reduce((s,p)=>s+p.qty,0);
+}
+
+function total(){
+  return cart.reduce((s,p)=>s+priceOf(p)*p.qty,0);
+}
+
+function renderCart(){
+  const box=document.getElementById("cartItems");
+
+  if(!cart.length){
+    box.innerHTML="Your cart is empty";
+    return;
+  }
+
+  box.innerHTML=cart.map(p=>`
+    <div class="line">
+      <div>${esc(emojis[p.name]||"🛍️")} ${esc(p.name)}
+      <br>${money(priceOf(p))}</div>
+      <div>
+        <button onclick="qty('${esc(p.id)}',-1)">−</button>
+        ${p.qty}
+        <button onclick="qty('${esc(p.id)}',1)">+</button>
+        <button onclick="removeItem('${esc(p.id)}')">Remove</button>
+      </div>
+    </div>
+  `).join("")+"<h3>Total "+money(total())+"</h3>";
+}
+
+function qty(id,n){
+  const p=cart.find(x=>String(x.id)===String(id));
+  if(!p)return;
+  p.qty+=n;
+  if(p.qty<=0)removeItem(id);
+  else renderCart();
+  count();
+}
+
+function removeItem(id){
+  cart=cart.filter(x=>String(x.id)!==String(id));
+  renderCart();
+  count();
+}
+
+function renderCheckout(){
+  document.getElementById("deliveryCountry").textContent=
+    "Delivery country: "+country+" | Currency: "+currency();
+
+  document.getElementById("summary").innerHTML=cart.map(p=>
+    <p>${esc(p.name)} × ${p.qty} = ${money(priceOf(p)*p.qty)}</p>
+  ).join("");
+
+  document.getElementById("total").innerText="Total "+money(total());
+}
+
 function placeOrder(){
-if(!cart.length){alert("Cart is empty");return}
-let name=document.getElementById("name").value.trim();
-let mobile=document.getElementById("mobile").value.trim();
-let address=document.getElementById("address").value.trim();
-if(!name||!mobile||!address){alert("Fill all delivery details");return}
-let btn=document.getElementById("place");
-btn.disabled=true;btn.innerText="Placing order...";
-let requestId="REQ-"+Date.now()+"-"+Math.random().toString(36).slice(2,10);
-let data={action:"create",requestId,name,mobile,address,
-products:cart.map(p=>p.name+" x "+p.qty).join(", "),
-total:total(),paymentMethod:"COD"};
-fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)}).catch(()=>{});
-let attempts=0;
-function verify(){
-attempts++;
-jsonp({action:"check",requestId},result=>{
-if(result.success){
-cart=[];count();btn.disabled=false;btn.innerText="Place Your Order";
-document.getElementById("orderNumber").innerText="Order ID: "+result.orderId;
-document.getElementById("orderStatus").innerText="Status: "+result.status;
-document.getElementById("trackId").value=result.orderId;
-document.getElementById("trackMobile").value=mobile;
-show("confirmation");
-}else if(attempts<10){setTimeout(verify,2500)}
-else{btn.disabled=false;btn.innerText="Try Again";alert("Order could not be verified. Check your Orders Google Sheet before trying again.")}
-});
+  if(!cart.length){
+    alert("Cart is empty");
+    return;
+  }
+
+  const name=document.getElementById("name").value.trim();
+  const mobile=document.getElementById("mobile").value.trim();
+  const address=document.getElementById("address").value.trim();
+
+  if(!name||!mobile||!address){
+    alert("Fill all delivery details");
+    return;
+  }
+
+  if(cart.some(p=>priceOf(p)<=0)){
+    alert("One or more products have no price for this country.");
+    return;
+  }
+
+  const btn=document.getElementById("place");
+  const message=document.getElementById("message");
+  btn.disabled=true;
+  btn.innerText="Placing order...";
+  message.textContent="Saving your order...";
+
+  const requestId="REQ-"+Date.now()+"-"+Math.random().toString(36).slice(2,10);
+
+  const data={
+    action:"create",
+    requestId,
+    name,
+    mobile,
+    address,
+    country,
+    currency:currency(),
+    products:cart.map(p=>p.name+" x "+p.qty).join(", "),
+    total:total(),
+    paymentMethod:"COD"
+  };
+
+  fetch(API,{
+    method:"POST",
+    mode:"no-cors",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify(data)
+  }).catch(()=>{});
+
+  let attempts=0;
+
+  function verify(){
+    attempts++;
+    jsonp({action:"check",requestId},result=>{
+      if(result.success){
+        cart=[];
+        count();
+        btn.disabled=false;
+        btn.innerText="Place Your Order";
+        message.textContent="";
+        document.getElementById("orderNumber").innerText=
+          "Order ID: "+result.orderId;
+        document.getElementById("orderStatus").innerText=
+          "Status: "+result.status;
+        document.getElementById("trackId").value=result.orderId;
+        document.getElementById("trackMobile").value=mobile;
+        show("confirmation");
+      }else if(attempts<10){
+        setTimeout(verify,2500);
+      }else{
+        btn.disabled=false;
+        btn.innerText="Try Again";
+        message.textContent=
+          "Order could not be verified. Check your Orders Google Sheet before trying again.";
+      }
+    });
+  }
+
+  setTimeout(verify,2500);
 }
-setTimeout(verify,2500);
-}
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
 function trackOrder(){
-let id=document.getElementById("trackId").value.trim();
-let mobile=document.getElementById("trackMobile").value.trim();
-let box=document.getElementById("trackResult");
-if(!id||!mobile){alert("Enter order ID and mobile number");return}
-box.innerHTML="Checking order...";
-jsonp({action:"track",orderId:id,mobile},r=>{
-if(!r.success){box.innerHTML="Order not found. Check your details.";return}
-let stages=["New","Confirmed","Packed","Shipped","Delivered"];
-let current=stages.indexOf(r.status);
-box.innerHTML=`<div class="status"><h3>Order ${esc(r.orderId)}</h3>
-<p>Customer: ${esc(r.customer)}</p>
-<p>Products: ${esc(r.products)}</p>
-<p>Total: AED ${esc(r.total)}</p>
-<p>Payment: ${esc(r.paymentMethod)}</p>
-<h3>Order Progress</h3>
-${stages.map((s,i)=>`<p>${i<=current?"✅":"⚪"} ${s}</p>`).join("")}</div>`;
-});
+  const id=document.getElementById("trackId").value.trim();
+  const mobile=document.getElementById("trackMobile").value.trim();
+  const box=document.getElementById("trackResult");
+
+  if(!id||!mobile){
+    alert("Enter order ID and mobile number");
+    return;
+  }
+
+  box.innerHTML="Checking order...";
+
+  jsonp({action:"track",orderId:id,mobile},r=>{
+    if(!r.success){
+      box.innerHTML="Order not found. Check your details.";
+      return;
+    }
+
+    const stages=["New","Confirmed","Packed","Shipped","Delivered"];
+    const current=stages.indexOf(r.status);
+    const cur=String(r.currency||"AED");
+
+    box.innerHTML=`<div class="status">
+      <h3>Order ${esc(r.orderId)}</h3>
+      <p>Customer: ${esc(r.customer)}</p>
+      <p>Products: ${esc(r.products)}</p>
+      <p>Total: ${cur==="INR"?"₹":"AED "}${esc(r.total)}</p>
+      <p>Payment: ${esc(r.paymentMethod)}</p>
+      <h3>Order Progress</h3>
+      ${stages.map((s,i)=>
+        <p>${i<=current?"✅":"⚪"} ${s}</p>
+      ).join("")}
+      ${r.status==="Cancelled"?"<p>❌ Cancelled</p>":""}
+    </div>`;
+  });
 }
-renderProducts();count();
+
+loadProducts();
+count();
 </script>
 </body>
 </html>
