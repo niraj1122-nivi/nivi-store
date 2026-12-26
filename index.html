@@ -1,61 +1,54 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nivi Store | Shop Smart</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nivi Store</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5f5fa;color:#222}
+body{margin:0;font-family:Arial;background:#f5f5fa;color:#222}
 header{background:white;padding:15px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #ddd}
 .brand{font-size:27px;font-weight:bold;color:#5420b8}
-nav{display:flex;gap:15px;overflow:auto;padding:13px;background:#35136d;color:white}
+nav{display:flex;gap:18px;overflow:auto;padding:14px;background:#35136d}
 nav a{color:white;text-decoration:none;white-space:nowrap}
-.search{display:flex;gap:6px;margin-top:12px}
-input,textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:7px;font-size:15px;margin:5px 0}
-button{border:0;border-radius:7px;padding:12px 16px;background:#6424c5;color:white;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}
-.cartbtn{background:#35136d}
-.hero{background:linear-gradient(120deg,#e8d8ff,#a77af2);padding:35px 20px}
-.hero h1{font-size:34px;margin:0 0 10px;color:#35136d}
+input,textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:7px;margin:6px 0;font-size:15px}
+button{background:#6424c5;color:white;border:0;border-radius:7px;padding:12px;font-weight:bold;margin:4px;cursor:pointer}
+.search{display:flex;gap:8px}
+.hero{padding:35px 20px;background:linear-gradient(120deg,#e8d8ff,#a77af2)}
+.hero h1{font-size:32px;color:#35136d}
 section{padding:18px}
 .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.product{background:white;padding:12px;border-radius:10px;box-shadow:0 2px 6px #ddd}
-.product .emoji{font-size:55px;text-align:center;background:#f0eaff;padding:18px;border-radius:8px}
-.product h3{margin:10px 0 5px}
+.product,.panel{background:white;padding:13px;border-radius:10px;box-shadow:0 2px 6px #ddd}
+.emoji{text-align:center;font-size:55px;background:#f0eaff;padding:15px;border-radius:8px}
 .price{font-size:19px;font-weight:bold;color:#5420b8}
-.product button{width:100%;margin-top:8px}
-.panel{background:white;padding:16px;border-radius:10px;margin-bottom:15px;box-shadow:0 2px 6px #ddd}
-.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eee}
+.product button{width:100%}
 .hidden{display:none}
-.muted{color:#666;font-size:13px}
-footer{text-align:center;padding:25px;background:#35136d;color:white}
-.success{color:green;font-weight:bold}
-.status{background:#eee;padding:12px;border-radius:8px;margin-top:10px}
+.line{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid #eee}
+.status{background:#eee;padding:12px;border-radius:8px}
+footer{background:#35136d;color:white;text-align:center;padding:25px}
 </style>
 </head>
 <body>
 <header>
 <div class="brand">🛍️ Nivi Store</div>
-<div>Shop Smart. Live Better.</div>
+<p>Shop Smart. Live Better.</p>
 <div class="search">
 <input id="search" placeholder="Search products..." oninput="renderProducts()">
-<button onclick="showSection('cart')">🛒 Cart (<span id="cartCount">0</span>)</button>
+<button onclick="show('cart')">🛒 Cart <span id="count">0</span></button>
 </div>
 </header>
 <nav>
-<a href="#" onclick="showSection('home')">Home</a>
-<a href="#products" onclick="showSection('home')">Products</a>
-<a href="#" onclick="showSection('cart')">My Cart</a>
-<a href="#" onclick="showSection('checkout')">Checkout</a>
-<a href="#" onclick="showSection('tracking')">Track Order</a>
+<a href="#" onclick="show('home')">Home</a>
+<a href="#" onclick="show('home')">Products</a>
+<a href="#" onclick="show('cart')">My Cart</a>
+<a href="#" onclick="show('checkout')">Checkout</a>
+<a href="#" onclick="show('tracking')">Track Order</a>
 </nav>
 <div id="home">
 <div class="hero">
 <h1>Big Savings. Big Happiness!</h1>
 <p>Discover your favourite products at great prices.</p>
-<button onclick="document.getElementById('products').scrollIntoView()">Shop Now →</button>
+<button onclick="document.getElementById('products').scrollIntoView()">Shop Now</button>
 </div>
 <section>
 <h2>Shop Our Products</h2>
@@ -65,42 +58,39 @@ footer{text-align:center;padding:25px;background:#35136d;color:white}
 <section id="cart" class="hidden">
 <h2>🛒 My Shopping Cart</h2>
 <div class="panel" id="cartItems"></div>
-<button onclick="showSection('home')">Continue Shopping</button>
-<button onclick="showSection('checkout')">Proceed to Checkout</button>
+<button onclick="show('home')">Continue Shopping</button>
+<button onclick="show('checkout')">Proceed to Checkout</button>
 </section>
 <section id="checkout" class="hidden">
 <h2>Checkout</h2>
 <div class="panel">
 <h3>Delivery Information</h3>
-<input id="customerName" placeholder="Full name">
-<input id="customerMobile" placeholder="Mobile number">
-<textarea id="customerAddress" placeholder="Complete delivery address" rows="3"></textarea>
-<h3>Payment Method</h3>
-<label><input type="radio" name="payment" value="COD" checked style="width:auto"> Cash on Delivery</label>
-<p class="muted">Online card payment will be added after payment gateway setup.</p>
-<h3>Order Summary</h3>
-<div id="checkoutSummary"></div>
-<h2 id="checkoutTotal"></h2>
-<button id="placeButton" onclick="placeOrder()" style="width:100%">Place Your Order</button>
-<p class="muted">Please check your delivery details before placing your order.</p>
+<input id="name" placeholder="Full name">
+<input id="mobile" placeholder="Mobile number">
+<textarea id="address" placeholder="Complete delivery address"></textarea>
+<h3>Payment</h3>
+<p>Cash on Delivery</p>
+<p>Online card payments will be available after gateway setup.</p>
+<div id="summary"></div>
+<h2 id="total"></h2>
+<button id="place" onclick="placeOrder()">Place Your Order</button>
 </div>
 </section>
 <section id="confirmation" class="hidden">
 <div class="panel">
-<h2 class="success">Order Placed Successfully!</h2>
-<p>Your order has been saved in Nivi Store.</p>
-<h3 id="confirmedOrder"></h3>
-<p id="confirmedStatus"></p>
-<button onclick="showSection('tracking')">Track My Order</button>
-<button onclick="showSection('home')">Continue Shopping</button>
+<h2 style="color:green">Order Placed Successfully!</h2>
+<p>Your order has been saved.</p>
+<h3 id="orderNumber"></h3>
+<p id="orderStatus"></p>
+<button onclick="show('tracking')">Track My Order</button>
+<button onclick="show('home')">Continue Shopping</button>
 </div>
 </section>
 <section id="tracking" class="hidden">
 <h2>📦 Track Your Order</h2>
 <div class="panel">
-<p>Enter your order ID and mobile number.</p>
-<input id="trackId" placeholder="Example: NIVI-123456789">
-<input id="trackMobile" placeholder="Mobile number used for order">
+<input id="trackId" placeholder="Order ID">
+<input id="trackMobile" placeholder="Order mobile number">
 <button onclick="trackOrder()">Track Order</button>
 <div id="trackResult"></div>
 </div>
@@ -108,7 +98,7 @@ footer{text-align:center;padding:25px;background:#35136d;color:white}
 <footer>
 <h3>Nivi Store</h3>
 <p>Shop Smart. Live Better.</p>
-<p>Customer Support: WhatsApp 971561859501</p>
+<p>WhatsApp: 971561859501</p>
 </footer>
 <script>
 const API="https://script.google.com/macros/s/AKfycbxJj_MpDHAvNf8mj_vDjS9bS5s0-hOtzysOr8Ad5DoaVacb8uJuMjwjv8YR3yY3Db9u/exec";
@@ -121,8 +111,7 @@ const products=[
 {id:6,name:"Fashion Bag",price:129,emoji:"👜"}
 ];
 let cart=[];
-let lastOrderId="";
-function showSection(id){
+function show(id){
 ["home","cart","checkout","confirmation","tracking"].forEach(x=>document.getElementById(x).classList.add("hidden"));
 document.getElementById(id).classList.remove("hidden");
 if(id==="cart")renderCart();
@@ -130,108 +119,107 @@ if(id==="checkout")renderCheckout();
 window.scrollTo(0,0);
 }
 function renderProducts(){
-const q=document.getElementById("search").value.toLowerCase();
+let q=document.getElementById("search").value.toLowerCase();
 document.getElementById("products").innerHTML=products.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`
-<div class="product"><div class="emoji">${p.emoji}</div><h3>${p.name}</h3><div class="price">AED ${p.price}</div><button onclick="addToCart(${p.id})">Add to Cart</button></div>`).join("");
+<div class="product">
+<div class="emoji">${p.emoji}</div>
+<h3>${p.name}</h3><div class="price">AED ${p.price}</div>
+<button onclick="add(${p.id})">Add to Cart</button>
+</div>`).join("");
 }
-function addToCart(id){
-const item=cart.find(p=>p.id===id);
-if(item)item.qty++;else cart.push({...products.find(p=>p.id===id),qty:1});
-updateCount();alert("Added to your cart!");
+function add(id){
+let p=cart.find(x=>x.id===id);
+if(p)p.qty++;else cart.push({...products.find(x=>x.id===id),qty:1});
+count();alert("Added to cart");
 }
-function updateCount(){
-document.getElementById("cartCount").innerText=cart.reduce((s,p)=>s+p.qty,0);
-}
-function total(){return cart.reduce((s,p)=>s+p.price*p.qty,0);}
+function count(){document.getElementById("count").innerText=cart.reduce((s,p)=>s+p.qty,0)}
+function total(){return cart.reduce((s,p)=>s+p.price*p.qty,0)}
 function renderCart(){
-const box=document.getElementById("cartItems");
-if(!cart.length){box.innerHTML="<p>Your cart is empty.</p>";return;}
-box.innerHTML=cart.map(p=>`
-<div class="line"><div>${p.emoji} ${p.name}<br>AED ${p.price}</div>
-<div><button onclick="changeQty(${p.id},-1)">−</button> ${p.qty}
-<button onclick="changeQty(${p.id},1)">+</button>
-<button onclick="removeItem(${p.id})">Remove</button></div></div>`).join("")+`<h3>Total: AED ${total()}</h3>`;
+let box=document.getElementById("cartItems");
+if(!cart.length){box.innerHTML="Your cart is empty";return}
+box.innerHTML=cart.map(p=>`<div class="line">
+<div>${p.emoji} ${p.name}<br>AED ${p.price}</div>
+<div><button onclick="qty(${p.id},-1)">−</button>${p.qty}
+<button onclick="qty(${p.id},1)">+</button>
+<button onclick="remove(${p.id})">Remove</button></div></div>`).join("")+"<h3>Total AED "+total()+"</h3>";
 }
-function changeQty(id,n){
-const item=cart.find(p=>p.id===id);if(!item)return;
-item.qty+=n;if(item.qty<=0)removeItem(id);else renderCart();updateCount();
+function qty(id,n){
+let p=cart.find(x=>x.id===id);if(!p)return;
+p.qty+=n;if(p.qty<=0)remove(id);else renderCart();count();
 }
-function removeItem(id){cart=cart.filter(p=>p.id!==id);renderCart();updateCount();}
+function remove(id){cart=cart.filter(x=>x.id!==id);renderCart();count()}
 function renderCheckout(){
-if(!cart.length){document.getElementById("checkoutSummary").innerHTML="Your cart is empty.";document.getElementById("checkoutTotal").innerText="";return;}
-document.getElementById("checkoutSummary").innerHTML=cart.map(p=>`<p>${p.name} × ${p.qty} — AED ${p.price*p.qty}</p>`).join("");
-document.getElementById("checkoutTotal").innerText="Total: AED "+total();
+document.getElementById("summary").innerHTML=cart.map(p=>`<p>${p.name} × ${p.qty} = AED ${p.price*p.qty}</p>`).join("");
+document.getElementById("total").innerText="Total AED "+total();
 }
-function makeRequestId(){return "REQ-"+Date.now()+"-"+Math.random().toString(36).slice(2,10);}
 function jsonp(params,callback){
-const name="niviCallback"+Date.now()+Math.floor(Math.random()*10000);
-const script=document.createElement("script");
-const query=new URLSearchParams({...params,callback:name});
-let finished=false;
-const timer=setTimeout(()=>{
-if(finished)return;finished=true;delete window[name];script.remove();
-callback({success:false,message:"Connection timed out"});
+let cb="nivi"+Date.now()+Math.floor(Math.random()*10000);
+let script=document.createElement("script");
+let done=false;
+let timer=setTimeout(()=>{
+if(done)return;done=true;delete window[cb];script.remove();
+callback({success:false});
 },12000);
-window[name]=function(data){
-if(finished)return;finished=true;clearTimeout(timer);delete window[name];script.remove();callback(data);
+window[cb]=data=>{
+if(done)return;done=true;clearTimeout(timer);delete window[cb];script.remove();callback(data);
 };
-script.onerror=function(){
-if(finished)return;finished=true;clearTimeout(timer);delete window[name];script.remove();
-callback({success:false,message:"Could not connect"});
+script.onerror=()=>{
+if(done)return;done=true;clearTimeout(timer);delete window[cb];script.remove();callback({success:false});
 };
-script.src=API+"?"+query.toString();document.body.appendChild(script);
+script.src=API+"?"+new URLSearchParams({...params,callback:cb});
+document.body.appendChild(script);
 }
 function placeOrder(){
-if(!cart.length){alert("Your cart is empty.");return;}
-const name=document.getElementById("customerName").value.trim();
-const mobile=document.getElementById("customerMobile").value.trim();
-const address=document.getElementById("customerAddress").value.trim();
-if(!name||!mobile||!address){alert("Please fill in your name, mobile and address.");return;}
-const button=document.getElementById("placeButton");
-button.disabled=true;button.innerText="Placing order...";
-const requestId=makeRequestId();
-const data={action:"create",requestId,name,mobile,address,products:cart.map(p=>p.name+" x "+p.qty).join(", "),total:total(),paymentMethod:"COD"};
+if(!cart.length){alert("Cart is empty");return}
+let name=document.getElementById("name").value.trim();
+let mobile=document.getElementById("mobile").value.trim();
+let address=document.getElementById("address").value.trim();
+if(!name||!mobile||!address){alert("Fill all delivery details");return}
+let btn=document.getElementById("place");
+btn.disabled=true;btn.innerText="Placing order...";
+let requestId="REQ-"+Date.now()+"-"+Math.random().toString(36).slice(2,10);
+let data={action:"create",requestId,name,mobile,address,
+products:cart.map(p=>p.name+" x "+p.qty).join(", "),
+total:total(),paymentMethod:"COD"};
 fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)}).catch(()=>{});
 let attempts=0;
 function verify(){
 attempts++;
-jsonp({action:"check",requestId},function(result){
+jsonp({action:"check",requestId},result=>{
 if(result.success){
-lastOrderId=result.orderId;cart=[];updateCount();
-button.disabled=false;button.innerText="Place Your Order";
-document.getElementById("confirmedOrder").innerText="Order ID: "+lastOrderId;
-document.getElementById("confirmedStatus").innerText="Status: "+result.status;
-document.getElementById("trackId").value=lastOrderId;
+cart=[];count();btn.disabled=false;btn.innerText="Place Your Order";
+document.getElementById("orderNumber").innerText="Order ID: "+result.orderId;
+document.getElementById("orderStatus").innerText="Status: "+result.status;
+document.getElementById("trackId").value=result.orderId;
 document.getElementById("trackMobile").value=mobile;
-showSection("confirmation");
-}else if(attempts<10){setTimeout(verify,2500);}
-else{button.disabled=false;button.innerText="Try Again";alert("We could not verify your order. Check your Google Sheet before placing another order.");}
+show("confirmation");
+}else if(attempts<10){setTimeout(verify,2500)}
+else{btn.disabled=false;btn.innerText="Try Again";alert("Order could not be verified. Check your Orders Google Sheet before trying again.")}
 });
 }
 setTimeout(verify,2500);
 }
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function trackOrder(){
-const id=document.getElementById("trackId").value.trim();
-const mobile=document.getElementById("trackMobile").value.trim();
-const resultBox=document.getElementById("trackResult");
-if(!id||!mobile){alert("Enter your order ID and mobile number.");return;}
-resultBox.innerHTML="<p>Checking your order...</p>";
-jsonp({action:"track",orderId:id,mobile},function(result){
-if(!result.success){resultBox.innerHTML="<p>Order not found. Please check your order ID and mobile number.</p>";return;}
-const stages=["New","Confirmed","Packed","Shipped","Delivered"];
-const current=stages.indexOf(result.status);
-resultBox.innerHTML=`<div class="status"><h3>Order ${escapeHTML(result.orderId)}</h3>
-<p><b>Customer:</b> ${escapeHTML(result.customer)}</p>
-<p><b>Products:</b> ${escapeHTML(result.products)}</p>
-<p><b>Total:</b> AED ${escapeHTML(result.total)}</p>
-<p><b>Payment:</b> ${escapeHTML(result.paymentMethod)}</p>
-<h3>Order Progress</h3>${stages.map((s,i)=>`<p>${i<=current?"✅":"⚪"} ${s}</p>`).join("")}</div>`;
+let id=document.getElementById("trackId").value.trim();
+let mobile=document.getElementById("trackMobile").value.trim();
+let box=document.getElementById("trackResult");
+if(!id||!mobile){alert("Enter order ID and mobile number");return}
+box.innerHTML="Checking order...";
+jsonp({action:"track",orderId:id,mobile},r=>{
+if(!r.success){box.innerHTML="Order not found. Check your details.";return}
+let stages=["New","Confirmed","Packed","Shipped","Delivered"];
+let current=stages.indexOf(r.status);
+box.innerHTML=`<div class="status"><h3>Order ${esc(r.orderId)}</h3>
+<p>Customer: ${esc(r.customer)}</p>
+<p>Products: ${esc(r.products)}</p>
+<p>Total: AED ${esc(r.total)}</p>
+<p>Payment: ${esc(r.paymentMethod)}</p>
+<h3>Order Progress</h3>
+${stages.map((s,i)=>`<p>${i<=current?"✅":"⚪"} ${s}</p>`).join("")}</div>`;
 });
 }
-function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-renderProducts();updateCount();
+renderProducts();count();
 </script>
 </body>
 </html>
