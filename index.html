@@ -3,327 +3,209 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nivi Store | Online Shopping</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nivi Store</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f7f7fb;color:#222}
-header{background:#17152a;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
-.logo{font-size:25px;font-weight:bold}
-.logo span{color:#a9a0ff}
-button{border:0;padding:12px 15px;border-radius:8px;background:#5b4bdb;color:white;font-weight:bold;cursor:pointer}
-.cart-button{background:white;color:#5b4bdb}
-.hero{text-align:center;padding:40px 15px;background:#eae7ff}
-.hero h1{font-size:34px}
-h2{text-align:center;margin:30px 0 20px}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:15px;max-width:1100px;margin:auto}
-.product{background:white;padding:12px;border-radius:12px;text-align:center;box-shadow:0 2px 10px #0001}
-.product img{width:100%;height:160px;object-fit:cover;border-radius:9px}
-.product h3{margin:12px 0 5px}
-.price{font-size:19px;font-weight:bold;color:#16813b;margin:10px}
-.product button{width:100%}
-#cartBox,#checkoutBox{background:white;padding:18px;margin:20px auto;max-width:650px;border-radius:12px;box-shadow:0 2px 10px #0001}
-.cart-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #ddd}
-.qty button{padding:7px 10px;margin:2px}
-.remove{background:#d93636}
-.total{font-size:22px;font-weight:bold;text-align:right;margin:20px 0}
-.field{margin:15px 0}
-.field label{display:block;font-weight:bold;margin-bottom:7px}
-.field input,.field textarea,.field select{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;font-size:16px}
-.field textarea{height:90px;resize:vertical}
-.checkout{width:100%;background:#25a45a;font-size:17px}
-.whatsapp{width:100%;background:#25D366;margin-top:10px;font-size:16px}
-.note{background:#fff5d8;padding:12px;border-radius:8px;font-size:14px}
-#confirmation{display:none;background:#e5f8eb;padding:15px;border-radius:8px;margin-top:15px}
-footer{text-align:center;background:#17152a;color:white;padding:25px;margin-top:35px}
-@media(max-width:700px){.products{grid-template-columns:repeat(2,1fr)}.product img{height:130px}}
-@media(max-width:400px){.products{grid-template-columns:1fr}}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f5f5;color:#222}
+header{background:#111;color:white;text-align:center;padding:22px}
+header h1{margin:0;color:#ffcf33}
+header p{margin:8px 0 0}
+.container{max-width:1000px;margin:auto;padding:15px}
+h2{text-align:center}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.product,.cart,.checkout{background:white;padding:15px;border-radius:10px;margin-bottom:15px}
+.product{text-align:center}
+.product h3{margin:8px 0}
+.price{font-weight:bold;color:#087a36}
+button{border:0;border-radius:7px;padding:12px;background:#087a36;color:white;font-weight:bold;cursor:pointer}
+button:disabled{background:#aaa}
+input,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ccc;border-radius:6px;font-size:16px}
+textarea{min-height:85px}
+.cart-line{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #ddd}
+.actions{display:grid;gap:10px}
+.whatsapp{background:#168b48}
+.total{font-size:20px;font-weight:bold;text-align:right}
+.note{font-size:13px;color:#666}
+@media(min-width:650px){.products{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
-
 <body>
 
 <header>
-<div class="logo">Nivi<span>Store</span></div>
-<button class="cart-button" onclick="document.getElementById('cartBox').scrollIntoView({behavior:'smooth'})">
-Cart (<span id="count">0</span>)
-</button>
+<h1>🛍️ Nivi Store</h1>
+<p>Welcome to Nivi Store</p>
 </header>
 
-<section class="hero">
-<h1>Welcome to Nivi Store</h1>
-<p>Find what you love. Shop easy.</p>
-<p>Quality products at great prices.</p>
-</section>
+<div class="container">
 
 <h2>Our Products</h2>
+<div class="products" id="products"></div>
 
-<section class="products">
-
-<div class="product">
-<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500" alt="Smartphone">
-<h3>Smartphone</h3>
-<div class="price">AED 899</div>
-<button onclick="addToCart(0)">Add to Cart</button>
-</div>
-
-<div class="product">
-<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500" alt="T-Shirt">
-<h3>T-Shirt</h3>
-<div class="price">AED 59</div>
-<button onclick="addToCart(1)">Add to Cart</button>
-</div>
-
-<div class="product">
-<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500" alt="Sports Shoes">
-<h3>Sports Shoes</h3>
-<div class="price">AED 149</div>
-<button onclick="addToCart(2)">Add to Cart</button>
-</div>
-
-<div class="product">
-<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Watch">
-<h3>Watch</h3>
-<div class="price">AED 199</div>
-<button onclick="addToCart(3)">Add to Cart</button>
-</div>
-
-<div class="product">
-<img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500" alt="Beauty Products">
-<h3>Beauty Products</h3>
-<div class="price">AED 79</div>
-<button onclick="addToCart(4)">Add to Cart</button>
-</div>
-
-<div class="product">
-<img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500" alt="Fashion Bag">
-<h3>Fashion Bag</h3>
-<div class="price">AED 129</div>
-<button onclick="addToCart(5)">Add to Cart</button>
-</div>
-
-</section>
-
-<h2>My Shopping Cart</h2>
-
-<section id="cartBox">
+<section class="cart">
+<h2>Your Shopping Cart</h2>
 <div id="cartItems">Your cart is empty.</div>
-<div class="total">Total: AED <span id="total">0.00</span></div>
-<button class="checkout" onclick="goToCheckout()">Continue to Checkout</button>
-<button class="whatsapp" onclick="checkoutWhatsApp()">Quick Order on WhatsApp</button>
+<p class="total" id="total">Total: AED 0</p>
 </section>
 
-<h2>Customer Checkout</h2>
+<section class="checkout">
+<h2>Customer Details</h2>
 
-<section id="checkoutBox">
+<label>Full Name</label>
+<input id="customerName" placeholder="Enter your full name">
 
-<form id="orderForm">
+<label>Mobile Number</label>
+<input id="customerMobile" type="tel" placeholder="Enter mobile number">
 
-<div class="field">
-<label for="customerName">Customer Name *</label>
-<input id="customerName" type="text" required placeholder="Enter your full name">
+<label>Delivery Address</label>
+<textarea id="customerAddress" placeholder="Enter complete delivery address"></textarea>
+
+<label>Payment Method</label>
+<input value="Cash on Delivery (COD)" disabled>
+
+<p class="note">Online card payment will be available after payment gateway activation.</p>
+
+<div class="actions">
+<button id="placeOrder" onclick="placeWebsiteOrder()">Place Order on Website</button>
+<button class="whatsapp" onclick="orderWhatsApp()">Order on WhatsApp</button>
 </div>
-
-<div class="field">
-<label for="customerPhone">Mobile Number *</label>
-<input id="customerPhone" type="tel" required placeholder="Enter your mobile number">
-</div>
-
-<div class="field">
-<label for="customerAddress">Full Delivery Address *</label>
-<textarea id="customerAddress" required placeholder="Building, street, area, city and any delivery instructions"></textarea>
-</div>
-
-<div class="field">
-<label for="payment">Payment Method *</label>
-<select id="payment" required>
-<option value="Cash on Delivery">Cash on Delivery</option>
-<option value="Online Card Payment (Not available yet)" disabled>Online Card Payment (Coming Soon)</option>
-</select>
-</div>
-
-<p class="note">
-Cash on Delivery orders will be sent to Nivi Store on WhatsApp for confirmation. Online card payments are not activated yet.
-</p>
-
-<button type="submit" class="checkout">Place COD Order</button>
-
-<div id="confirmation"></div>
-
-</form>
+<p id="message"></p>
 </section>
 
-<footer>
-<h3>Nivi Store</h3>
-<p>Everyday finds, made simple.</p>
-<p>Customer Support: WhatsApp</p>
-</footer>
+</div>
 
 <script>
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxJj_MpDHAvNf8mj_vDjS9bS5s0-hOtzysOr8Ad5DoaVacb8uJuMjwjv8YR3yY3Db9u/exec";
+const WHATSAPP_NUMBER = "971561859501";
 
 const products = [
-{name:"Smartphone",price:899},
-{name:"T-Shirt",price:59},
-{name:"Sports Shoes",price:149},
-{name:"Watch",price:199},
-{name:"Beauty Products",price:79},
-{name:"Fashion Bag",price:129}
+ {name:"Smartphone",price:899,emoji:"📱"},
+ {name:"T-Shirt",price:59,emoji:"👕"},
+ {name:"Sports Shoes",price:149,emoji:"👟"},
+ {name:"Watch",price:199,emoji:"⌚"},
+ {name:"Beauty Products",price:79,emoji:"💄"},
+ {name:"Fashion Bag",price:129,emoji:"👜"}
 ];
 
 let cart = [];
 
+function showProducts(){
+ const area=document.getElementById("products");
+ area.innerHTML="";
+ products.forEach((p,i)=>{
+  area.innerHTML+=`
+   <div class="product">
+    <div style="font-size:45px">${p.emoji}</div>
+    <h3>${p.name}</h3>
+    <p class="price">AED ${p.price}</p>
+    <button onclick="addToCart(${i})">Add to Cart</button>
+   </div>`;
+ });
+}
+
 function addToCart(index){
-let item = cart.find(p => p.id === index);
-
-if(item){
-item.qty++;
-}else{
-cart.push({
-id:index,
-name:products[index].name,
-price:products[index].price,
-qty:1
-});
-}
-updateCart();
+ const item=cart.find(x=>x.name===products[index].name);
+ if(item){item.qty++;}
+ else{cart.push({...products[index],qty:1});}
+ showCart();
 }
 
-function changeQty(index,change){
-cart[index].qty += change;
-if(cart[index].qty <= 0){
-cart.splice(index,1);
-}
-updateCart();
+function changeQty(index,amount){
+ cart[index].qty+=amount;
+ if(cart[index].qty<=0)cart.splice(index,1);
+ showCart();
 }
 
-function removeItem(index){
-cart.splice(index,1);
-updateCart();
+function showCart(){
+ const area=document.getElementById("cartItems");
+ if(cart.length===0){
+  area.innerHTML="Your cart is empty.";
+ }else{
+  area.innerHTML=cart.map((item,i)=>`
+   <div class="cart-line">
+    <span>${item.name}<br>AED ${item.price} × ${item.qty}</span>
+    <span>
+     <button onclick="changeQty(${i},-1)">−</button>
+     ${item.qty}
+     <button onclick="changeQty(${i},1)">+</button>
+    </span>
+   </div>`).join("");
+ }
+ document.getElementById("total").innerText="Total: AED "+getTotal();
 }
 
-function updateCart(){
-let html = "";
-let total = 0;
-let count = 0;
-
-cart.forEach((item,index)=>{
-let subtotal = item.price * item.qty;
-total += subtotal;
-count += item.qty;
-
-html += `
-<div class="cart-item">
-<div>
-<b>${item.name}</b><br>
-AED ${item.price} x ${item.qty}
-<br><b>AED ${subtotal.toFixed(2)}</b>
-</div>
-<div class="qty">
-<button onclick="changeQty(${index},-1)">−</button>
-<button onclick="changeQty(${index},1)">+</button>
-<button class="remove" onclick="removeItem(${index})">X</button>
-</div>
-</div>`;
-});
-
-document.getElementById("cartItems").innerHTML =
-html || "Your cart is empty.";
-
-document.getElementById("total").innerText = total.toFixed(2);
-document.getElementById("count").innerText = count;
+function getTotal(){
+ return cart.reduce((sum,item)=>sum+item.price*item.qty,0);
 }
 
-function goToCheckout(){
-if(cart.length === 0){
-alert("Please add a product to your cart first.");
-return;
-}
-document.getElementById("checkoutBox").scrollIntoView({behavior:"smooth"});
-}
+function getOrder(){
+ const name=document.getElementById("customerName").value.trim();
+ const mobile=document.getElementById("customerMobile").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
 
-function makeOrderMessage(name,phone,address,payment){
-let message = "Hello Nivi Store! I want to place an order.\n\n";
-message += "Customer: " + name + "\n";
-message += "Mobile: " + phone + "\n";
-message += "Delivery Address: " + address + "\n";
-message += "Payment: " + payment + "\n\n";
-message += "ORDER DETAILS:\n";
+ if(cart.length===0){alert("Please add products to your cart.");return null;}
+ if(!name||!mobile||!address){
+  alert("Please enter your name, mobile number and delivery address.");
+  return null;
+ }
 
-let total = 0;
-
-cart.forEach(item=>{
-let subtotal = item.price * item.qty;
-message += item.name + " x " + item.qty +
-" = AED " + subtotal.toFixed(2) + "\n";
-total += subtotal;
-});
-
-message += "\nTotal: AED " + total.toFixed(2);
-message += "\nPlease confirm my order.";
-
-return message;
+ return {
+  name:name,
+  mobile:mobile,
+  address:address,
+  products:cart.map(p=>p.name+" x "+p.qty).join(", "),
+  total:getTotal(),
+  paymentMethod:"Cash on Delivery"
+ };
 }
 
-function checkoutWhatsApp(){
-if(cart.length === 0){
-alert("Your cart is empty!");
-return;
+async function placeWebsiteOrder(){
+ const order=getOrder();
+ if(!order)return;
+
+ const button=document.getElementById("placeOrder");
+ const message=document.getElementById("message");
+ button.disabled=true;
+ button.innerText="Sending order...";
+
+ try{
+  await fetch(GOOGLE_SCRIPT_URL,{
+   method:"POST",
+   mode:"no-cors",
+   headers:{"Content-Type":"text/plain;charset=utf-8"},
+   body:JSON.stringify(order)
+  });
+
+  message.innerText="Order request sent. Please verify that it appears in the Nivi Store Orders Google Sheet before treating it as confirmed.";
+  message.style.color="#087a36";
+ }catch(error){
+  message.innerText="Could not send the order. Please try WhatsApp ordering.";
+  message.style.color="red";
+ }finally{
+  button.disabled=false;
+  button.innerText="Place Order on Website";
+ }
 }
 
-let message = makeOrderMessage(
-"Not provided",
-"Not provided",
-"Not provided",
-"To be confirmed"
-);
+function orderWhatsApp(){
+ const order=getOrder();
+ if(!order)return;
 
-let url = "https://wa.me/971561859501?text=" +
-encodeURIComponent(message);
+ const text=
+ "Hello Nivi Store! I want to place an order.%0A"+
+ "Name: "+encodeURIComponent(order.name)+"%0A"+
+ "Mobile: "+encodeURIComponent(order.mobile)+"%0A"+
+ "Address: "+encodeURIComponent(order.address)+"%0A"+
+ "Products: "+encodeURIComponent(order.products)+"%0A"+
+ "Total: AED "+order.total+"%0A"+
+ "Payment: Cash on Delivery";
 
-window.open(url,"_blank");
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+text,"_blank");
 }
 
-document.getElementById("orderForm").addEventListener("submit",function(e){
-e.preventDefault();
-
-if(cart.length === 0){
-alert("Your cart is empty. Please add products first.");
-return;
-}
-
-let name = document.getElementById("customerName").value.trim();
-let phone = document.getElementById("customerPhone").value.trim();
-let address = document.getElementById("customerAddress").value.trim();
-let payment = document.getElementById("payment").value;
-
-if(!name || !phone || !address){
-alert("Please complete all customer details.");
-return;
-}
-
-if(payment !== "Cash on Delivery"){
-alert("This payment option is not available yet.");
-return;
-}
-
-let message = makeOrderMessage(name,phone,address,payment);
-
-let url = "https://wa.me/971561859501?text=" +
-encodeURIComponent(message);
-
-document.getElementById("confirmation").style.display = "block";
-document.getElementById("confirmation").innerHTML =
-"<b>Your order details are ready!</b><br>Please send the WhatsApp message to submit your COD order.";
-
-window.open(url,"_blank");
-});
-
+showProducts();
+showCart();
 </script>
 
 </body>
 </html>
-
-
-
-
