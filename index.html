@@ -447,5 +447,67 @@ function trackOrder(){
 loadProducts();
 count();
 </script>
+  <section id="nivi-reviews" style="max-width:700px;margin:30px auto;padding:20px;background:#fff;border-radius:12px;font-family:Arial">
+  <h2>⭐ Customer Reviews</h2>
+  <p>Purchased from Nivi Store? Share your experience after delivery.</p>
+
+  <input id="reviewOrder" placeholder="Order ID" style="width:100%;padding:12px;margin:6px 0">
+  <input id="reviewMobile" placeholder="Mobile number used for order" style="width:100%;padding:12px;margin:6px 0">
+  <input id="reviewProduct" placeholder="Exact product name" style="width:100%;padding:12px;margin:6px 0">
+
+  <label>Rating</label>
+  <select id="reviewRating" style="width:100%;padding:12px;margin:6px 0">
+    <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+    <option value="4">⭐⭐⭐⭐ - Very good</option>
+    <option value="3">⭐⭐⭐ - Good</option>
+    <option value="2">⭐⭐ - Fair</option>
+    <option value="1">⭐ - Poor</option>
+  </select>
+
+  <textarea id="reviewComment" placeholder="Write your review" style="width:100%;padding:12px;margin:6px 0"></textarea>
+
+  <button onclick="submitNiviReview()" style="background:#131921;color:white;padding:13px 22px;border:0;border-radius:6px">
+    Submit Review
+  </button>
+  <p id="reviewMessage"></p>
+</section>
+
+<script>
+async function submitNiviReview() {
+  const message = document.getElementById("reviewMessage");
+  const data = {
+    orderId: document.getElementById("reviewOrder").value.trim(),
+    mobile: document.getElementById("reviewMobile").value.trim(),
+    productName: document.getElementById("reviewProduct").value.trim(),
+    rating: document.getElementById("reviewRating").value,
+    comment: document.getElementById("reviewComment").value.trim()
+  };
+
+  if (!data.orderId || !data.mobile || !data.productName) {
+    message.textContent = "Please fill in all required fields.";
+    return;
+  }
+
+  message.textContent = "Submitting review...";
+
+  try {
+    const response = await fetch(
+      "https://script.google.com/macros/s/AKfycbxJj_MpDHAvNf8mj_vDjS9bS5s0-hOtzysOr8Ad5DoaVacb8uJuMjwjv8YR3yY3Db9u/exec",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          action: "submitReview",
+          ...data
+        })
+      }
+    );
+
+    const result = await response.json();
+    message.textContent = result.message || "Please try again.";
+  } catch (error) {
+    message.textContent = "Could not submit. Please try again.";
+  }
+}
+</script>
 </body>
 </html>
